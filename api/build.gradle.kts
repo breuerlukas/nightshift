@@ -4,16 +4,16 @@
  */
 buildscript {
   dependencies {
-    classpath(platform("tools.jackson:jackson-bom:3.2.3"))
+    classpath(platform("tools.jackson:jackson-bom:3.3.0"))
   }
 }
 
 plugins {
   id("java")
   id("checkstyle")
-  id("org.springframework.boot") version "4.1.1"
-  id("io.freefair.lombok") version "9.8.0"
-  id("com.github.spotbugs") version "6.5.13"
+  id("org.springframework.boot") version "4.2.0"
+  id("io.freefair.lombok") version "9.8.3"
+  id("com.github.spotbugs") version "6.5.15"
 }
 
 group = "de.lukasbreuer.nightshift"
@@ -40,11 +40,11 @@ dependencies {
 
   implementation("org.json:json:20260814")
 
-  implementation("org.postgresql:postgresql:42.7.14")
-  implementation("org.hibernate.orm:hibernate-core:7.4.12.Final")
+  implementation("org.postgresql:postgresql:42.7.15")
+  implementation("org.hibernate.orm:hibernate-core:7.4.17.Final")
 
-  implementation("org.springframework.boot:spring-boot-starter-web:4.1.1")
-  implementation("org.springframework.boot:spring-boot-starter-data-jpa:4.1.1")
+  implementation("org.springframework.boot:spring-boot-starter-web:4.2.0")
+  implementation("org.springframework.boot:spring-boot-starter-data-jpa:4.2.0")
 
   spotbugsPlugins("com.h3xstream.findsecbugs:findsecbugs-plugin:1.14.0")
 
@@ -54,7 +54,7 @@ dependencies {
    * platform lifts every Jackson module to the same fixed patch release;
    * drop it once Spring Boot brings 3.1.7 or later on its own.
    */
-  implementation(platform("tools.jackson:jackson-bom:3.2.3"))
+  implementation(platform("tools.jackson:jackson-bom:3.3.0"))
 
   constraints {
     /*
@@ -63,9 +63,9 @@ dependencies {
      * GHSA-9xv2-5v5q-p794, GHSA-h3x4-894j-xpx5). Drop these once Spring
      * Boot brings 11.0.25 or later on its own.
      */
-    implementation("org.apache.tomcat.embed:tomcat-embed-core:11.0.27")
-    implementation("org.apache.tomcat.embed:tomcat-embed-el:11.0.27")
-    implementation("org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27")
+    implementation("org.apache.tomcat.embed:tomcat-embed-core:11.0.29")
+    implementation("org.apache.tomcat.embed:tomcat-embed-el:11.0.29")
+    implementation("org.apache.tomcat.embed:tomcat-embed-websocket:11.0.29")
   }
 }
 
